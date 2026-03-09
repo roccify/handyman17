@@ -1,0 +1,50 @@
+---
+import content from '../data/content.json';
+const faqs = content.faq;
+---
+
+<section class="py-12 md:py-16 bg-white border-t border-gray-100">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-8 h-0.5" style="background:#F2A93B;"></div>
+        <span class="text-xs font-bold uppercase tracking-widest" style="color:#F2A93B;">FAQ</span>
+      </div>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900">
+        Common Questions
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="faq-grid">
+      {faqs.map((faq, i) => (
+        <div class="faq-item border-2 border-amber-400 px-5 py-4 cursor-pointer" data-index={i}>
+          <div class="flex items-center gap-3">
+            <span class="faq-icon font-bold text-lg flex-shrink-0 w-5 text-center leading-none" style="color:#F2A93B;">+</span>
+            <h3 class="font-bold text-gray-900 text-base leading-snug">{faq.question}</h3>
+          </div>
+          <p class="faq-answer hidden mt-4 ml-8 text-gray-600 text-base leading-relaxed">{faq.answer}</p>
+        </div>
+      ))}
+    </div>
+
+    <script>
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const isOpen = !item.querySelector('.faq-answer').classList.contains('hidden');
+          // close all
+          document.querySelectorAll('.faq-item').forEach(el => {
+            el.querySelector('.faq-answer').classList.add('hidden');
+            el.querySelector('.faq-icon').textContent = '+';
+          });
+          // open clicked if it was closed
+          if (!isOpen) {
+            item.querySelector('.faq-answer').classList.remove('hidden');
+            item.querySelector('.faq-icon').textContent = '–';
+          }
+        });
+      });
+    </script>
+
+  </div>
+</section>
